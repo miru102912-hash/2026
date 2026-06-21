@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 美編設計・創意發想｜首頁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8E9;
+    --sand:#FFE9BE;
+    --sand-deep:#FFDA94;
+    --sun:#FFB627;
+    --sun-deep:#F2940C;
+    --coral:#FF7A52;
+    --coral-deep:#E2502A;
+    --navy:#1E3A5F;
+    --navy-deep:#142A45;
+    --ink:#4A3320;
+    --ink-soft:#9A7E5C;
+    --sage:#4FA37C;
+    --sage-deep:#2F8160;
+    --white:#FFFFFF;
+    --shadow-deep:rgba(80, 50, 15, 0.28);
+    --r-lg:32px;
+    --font-zh:'Zen Maru Gothic','Fredoka','PingFang TC','Heiti TC','Microsoft JhengHei',sans-serif;
+    --font-display:'Fredoka','Zen Maru Gothic',sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    font-family:var(--font-zh);
+    color:var(--ink);
+    background:
+      radial-gradient(900px 500px at 50% -10%, #FFF3D6 0%, transparent 60%),
+      linear-gradient(180deg, var(--cream) 0%, var(--sand) 55%, var(--sand-deep) 100%);
+    overflow-x:hidden;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Sky / ambient layer ---------- */
+  .sky{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .cloud{ position:absolute; background:#fff; border-radius:60px; opacity:.75; }
+  .cloud::before, .cloud::after{ content:""; position:absolute; background:#fff; border-radius:50%; }
+  .cloud--a{ width:120px; height:40px; top:10%; left:6%; animation: drift 26s linear infinite; }
+  .cloud--a::before{ width:60px; height:60px; top:-30px; left:14px; }
+  .cloud--a::after{ width:44px; height:44px; top:-20px; left:64px; }
+  .cloud--b{ width:90px; height:32px; top:22%; right:8%; animation: drift 33s linear infinite reverse; opacity:.6; }
+  .cloud--b::before{ width:46px; height:46px; top:-22px; left:10px; }
+  .cloud--b::after{ width:34px; height:34px; top:-16px; left:48px; }
+  .cloud--c{ width:70px; height:26px; bottom:30%; left:12%; animation: drift 20s linear infinite; opacity:.45; }
+  .cloud--c::before{ width:34px; height:34px; top:-16px; left:8px; }
+  .cloud--c::after{ width:26px; height:26px; top:-12px; left:36px; }
+  @keyframes drift{
+    0%{ transform: translateX(0); }
+    50%{ transform: translateX(28px); }
+    100%{ transform: translateX(0); }
+  }
+
+  /* ---------- Phone / app card ---------- */
+  .phone{
+    position:relative;
+    z-index:1;
+    width:min(440px, 92vw);
+    margin:8vh auto;
+    background:var(--white);
+    border-radius:var(--r-lg);
+    box-shadow: 0 30px 60px -20px var(--shadow-deep), 0 2px 0 rgba(255,255,255,.6) inset;
+    padding:30px 22px 32px;
+    border:3px solid var(--white);
+    outline: 3px dashed rgba(255,182,39,.45);
+    outline-offset:7px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    animation: screenIn .5s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes screenIn{
+    from{ opacity:0; transform: translateY(14px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .brandbar{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .brandbar__pill{
+    background:var(--navy);
+    color:#fff;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:.02em;
+    padding:8px 14px;
+    border-radius:99px;
+    line-height:1.3;
+    text-align:center;
+  }
+  .brandbar__x{ font-family:var(--font-display); color:var(--ink-soft); font-weight:600; }
+  .brandbar__pill--alt{ background:var(--sage); }
+
+  .eyebrow{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:.08em;
+    color:var(--coral-deep);
+    background:#FFE7DC;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 12px;
+    border-radius:99px;
+    margin-bottom:14px;
+  }
+
+  .hero-icons{ display:flex; justify-content:center; gap:12px; margin:4px 0 16px; }
+  .hero-icon{
+    width:50px; height:50px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+  }
+  .hero-icon:nth-child(1){ background:#FFE7DC; box-shadow:0 5px 0 #FFCBB0; }
+  .hero-icon:nth-child(2){ background:#EAF4FF; box-shadow:0 5px 0 #C9E1F7; }
+  .hero-icon:nth-child(3){ background:#FFF1DA; box-shadow:0 5px 0 #FFE0A0; }
+
+  h1{
+    font-family:var(--font-zh);
+    font-weight:900;
+    font-size:clamp(22px,7.5vw,30px);
+    color:var(--navy);
+    line-height:1.35;
+    margin:0 0 10px;
+    white-space:nowrap;
+  }
+  .subtitle{
+    font-weight:700;
+    color:var(--coral-deep);
+    font-size:14.5px;
+    margin:-2px 0 14px;
+  }
+  p{ margin:0 0 22px; line-height:1.85; font-size:15px; color:var(--ink); max-width:320px; }
+
+  .btn{
+    font-family:var(--font-zh);
+    font-weight:700;
+    font-size:17px;
+    border:none;
+    border-radius:99px;
+    padding:16px 28px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    text-decoration:none;
+    transition: transform .18s cubic-bezier(.34,1.56,.64,1), filter .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{ transform: scale(.96); }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn:focus-visible{ outline:3px solid var(--navy); outline-offset:3px; }
+
+  .btn--start{
+    background:var(--sun);
+    color:#fff;
+    box-shadow: 0 6px 0 var(--sun-deep);
+    font-family:var(--font-display);
+    position:relative;
+  }
+  .btn--start::after{
+    content:"";
+    position:absolute;
+    inset:-8px;
+    border-radius:99px;
+    border:2.5px solid var(--sun);
+    opacity:.5;
+    animation: pulse 2s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{ transform:scale(.94); opacity:.55; }
+    70%{ transform:scale(1.18); opacity:0; }
+    100%{ opacity:0; }
+  }
+
+  @media (max-width:380px){
+    .phone{ padding:24px 16px 26px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="sky" aria-hidden="true">
+    <div class="cloud cloud--a"></div>
+    <div class="cloud cloud--b"></div>
+    <div class="cloud cloud--c"></div>
+  </div>
+
+  <main class="phone">
+    <div class="brandbar">
+      <span class="brandbar__pill">佛教慈濟慈善事業基金會</span>
+      <span class="brandbar__x">×</span>
+      <span class="brandbar__pill brandbar__pill--alt">TCnews 慈善新聞網</span>
+    </div>
+
+    <span class="eyebrow">2026 美編設計・創意發想</span>
+
+    <div class="hero-icons" aria-hidden="true">
+      <span class="hero-icon">🎨</span>
+      <span class="hero-icon">📐</span>
+      <span class="hero-icon">💛</span>
+    </div>
+
+    <h1>送一份父親節的心意</h1>
+    <p class="subtitle">用畫筆，傳遞慈濟的溫暖</p>
+    <p>這是一份溫暖的小考題，準備好就點下方按鈕，看看完整題目吧！</p>
+
+    <a class="btn btn--start" href="tzuchi-fathers-day-design-test.html">進入任務說明 →</a>
+  </main>
+
+</body>
+</html>
