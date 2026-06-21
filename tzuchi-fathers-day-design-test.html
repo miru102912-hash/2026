@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 美編設計・創意發想｜父親節 × 慈濟 × 溫馨關懷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8E9;
+    --sand:#FFE9BE;
+    --sand-deep:#FFDA94;
+    --sun:#FFB627;
+    --sun-deep:#F2940C;
+    --coral:#FF7A52;
+    --coral-deep:#E2502A;
+    --navy:#1E3A5F;
+    --navy-deep:#142A45;
+    --ink:#4A3320;
+    --ink-soft:#9A7E5C;
+    --sage:#4FA37C;
+    --sage-deep:#2F8160;
+    --white:#FFFFFF;
+    --shadow:rgba(110, 73, 28, 0.18);
+    --shadow-deep:rgba(80, 50, 15, 0.28);
+    --r-lg:32px;
+    --r-md:22px;
+    --r-sm:14px;
+    --font-zh:'Zen Maru Gothic','Fredoka','PingFang TC','Heiti TC','Microsoft JhengHei',sans-serif;
+    --font-display:'Fredoka','Zen Maru Gothic',sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    font-family:var(--font-zh);
+    color:var(--ink);
+    background:
+      radial-gradient(900px 500px at 50% -10%, #FFF3D6 0%, transparent 60%),
+      linear-gradient(180deg, var(--cream) 0%, var(--sand) 55%, var(--sand-deep) 100%);
+    overflow-x:hidden;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Sky / ambient layer ---------- */
+  .sky{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+  }
+  .cloud{
+    position:absolute;
+    background:#fff;
+    border-radius:60px;
+    opacity:.75;
+    filter:drop-shadow(0 8px 0 rgba(255,255,255,.0));
+  }
+  .cloud::before, .cloud::after{
+    content:"";
+    position:absolute;
+    background:#fff;
+    border-radius:50%;
+  }
+  .cloud--a{ width:120px; height:40px; top:10%; left:6%; animation: drift 26s linear infinite; }
+  .cloud--a::before{ width:60px; height:60px; top:-30px; left:14px; }
+  .cloud--a::after{ width:44px; height:44px; top:-20px; left:64px; }
+  .cloud--b{ width:90px; height:32px; top:22%; right:8%; animation: drift 33s linear infinite reverse; opacity:.6; }
+  .cloud--b::before{ width:46px; height:46px; top:-22px; left:10px; }
+  .cloud--b::after{ width:34px; height:34px; top:-16px; left:48px; }
+  .cloud--c{ width:70px; height:26px; bottom:30%; left:12%; animation: drift 20s linear infinite; opacity:.45; }
+  .cloud--c::before{ width:34px; height:34px; top:-16px; left:8px; }
+  .cloud--c::after{ width:26px; height:26px; top:-12px; left:36px; }
+
+  @keyframes drift{
+    0%{ transform: translateX(0); }
+    50%{ transform: translateX(28px); }
+    100%{ transform: translateX(0); }
+  }
+
+  /* ---------- Phone / app card ---------- */
+  .phone{
+    position:relative;
+    z-index:1;
+    width:min(440px, 92vw);
+    margin:6vh auto 8vh;
+    background:var(--white);
+    border-radius:var(--r-lg);
+    box-shadow: 0 30px 60px -20px var(--shadow-deep), 0 2px 0 rgba(255,255,255,.6) inset;
+    padding:22px 22px 28px;
+    border:3px solid var(--white);
+    outline: 3px dashed rgba(255,182,39,.45);
+    outline-offset:7px;
+  }
+
+  .progress{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    margin-bottom:18px;
+  }
+  .progress .dot{
+    width:30px; height:10px;
+    border-radius:99px;
+    background:#FFE3B0;
+    transition: all .4s cubic-bezier(.22,1,.36,1);
+  }
+  .progress .dot.is-current{ background:var(--coral); width:42px; }
+  .progress .dot.is-done{ background:var(--sun); }
+
+  .brandbar{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .brandbar__pill{
+    background:var(--navy);
+    color:#fff;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:.02em;
+    padding:8px 14px;
+    border-radius:99px;
+    line-height:1.3;
+    text-align:center;
+  }
+  .brandbar__x{
+    font-family:var(--font-display);
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+  .brandbar__pill--alt{
+    background:var(--sage);
+  }
+
+  .screen{ display:none; }
+  .screen.is-active{
+    display:flex;
+    flex-direction:column;
+    animation: screenIn .5s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes screenIn{
+    from{ opacity:0; transform: translateY(14px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .eyebrow{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:.08em;
+    color:var(--coral-deep);
+    background:#FFE7DC;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 12px;
+    border-radius:99px;
+    align-self:flex-start;
+    margin-bottom:12px;
+  }
+
+  h1,h2{
+    font-family:var(--font-zh);
+    font-weight:900;
+    color:var(--navy);
+    line-height:1.35;
+    margin:0 0 10px;
+  }
+  h1{ font-size:clamp(17px,5.6vw,26px); white-space:nowrap; }
+  h2{ font-size:clamp(15px,4.8vw,21px); white-space:nowrap; }
+
+  p{ margin:0 0 14px; line-height:1.85; font-size:15px; color:var(--ink); }
+  .muted{ color:var(--ink-soft); font-size:13.5px; }
+
+  /* Cover screen */
+  .alert{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    background:#FFF6E0;
+    border:2.5px solid var(--sun);
+    border-radius:var(--r-md);
+    padding:16px 16px;
+    margin:6px 0 20px;
+  }
+  .alert__icon{
+    flex:none;
+    width:38px; height:38px;
+    border-radius:50%;
+    background:var(--sun);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--font-display);
+    font-weight:700;
+    color:#fff;
+    font-size:20px;
+  }
+  .alert__title{ font-weight:700; color:var(--sun-deep); font-size:13.5px; margin-bottom:4px; }
+  .alert__main{ font-weight:700; color:var(--ink); font-size:15px; margin-bottom:2px; }
+  .alert__sub{ font-size:12.5px; color:var(--ink-soft); }
+
+  .actions{ display:flex; flex-direction:column; gap:22px; margin-top:6px; }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--ink-soft);
+    font-size:12px;
+    margin:22px 0 2px;
+  }
+  .divider::before, .divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:#FFE0A0;
+  }
+
+  .btn{
+    font-family:var(--font-zh);
+    font-weight:700;
+    font-size:15px;
+    border:none;
+    border-radius:99px;
+    padding:15px 22px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, filter .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{ transform: scale(.96); }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn:focus-visible{ outline:3px solid var(--navy); outline-offset:3px; }
+
+  .btn--outline{
+    background:var(--sage);
+    color:#fff;
+    box-shadow: 0 6px 0 var(--sage-deep);
+  }
+  .btn--outline:hover{ filter:brightness(1.05); }
+
+  .btn--primary{
+    background:var(--coral);
+    color:#fff;
+    box-shadow: 0 6px 0 var(--coral-deep);
+  }
+  .btn--primary:hover{ filter:brightness(1.04); }
+
+  .btn--start{
+    background:var(--sun);
+    color:#fff;
+    box-shadow: 0 6px 0 var(--sun-deep);
+    font-family:var(--font-display);
+    font-size:17px;
+    padding:16px 28px;
+    align-self:center;
+    margin-top:14px;
+    position:relative;
+  }
+  .btn--start::after{
+    content:"";
+    position:absolute;
+    inset:-8px;
+    border-radius:99px;
+    border:2.5px solid var(--sun);
+    opacity:.5;
+    animation: pulse 2s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{ transform:scale(.94); opacity:.55; }
+    70%{ transform:scale(1.18); opacity:0; }
+    100%{ opacity:0; }
+  }
+
+  .btn--ghost{
+    background:var(--navy);
+    color:#fff;
+    box-shadow: 0 6px 0 var(--navy-deep);
+  }
+  .btn--ghost:hover{ filter:brightness(1.1); }
+
+  .nextrow{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:16px;
+  }
+  .btn--next{
+    background:var(--sun);
+    color:#fff;
+    width:54px; height:54px;
+    padding:0;
+    border-radius:50%;
+    font-size:22px;
+    box-shadow: 0 6px 0 var(--sun-deep);
+  }
+
+  /* Brief screen mock chip */
+  .notif{
+    background:#fff;
+    border:2px dashed #FFD27A;
+    border-radius:var(--r-md);
+    padding:14px 16px;
+    margin:8px 0 20px;
+    position:relative;
+  }
+  .notif__top{
+    display:flex; align-items:center; gap:6px; margin-bottom:8px;
+  }
+  .notif__dot{ width:8px; height:8px; border-radius:50%; background:#FFD27A; }
+  .notif__label{ font-size:11px; color:var(--ink-soft); font-weight:700; letter-spacing:.04em; }
+  .notif__text{
+    font-family:var(--font-zh);
+    font-weight:900;
+    font-size:22px;
+    color:var(--navy);
+    text-align:center;
+    padding:10px 0;
+  }
+
+  .quote{
+    font-weight:700;
+    color:var(--coral-deep);
+    background:#FFF1E8;
+    border-radius:var(--r-sm);
+    padding:10px 14px;
+    display:inline-block;
+    margin-bottom:14px;
+    font-size:15px;
+  }
+
+  .hl{ color:var(--sage-deep); font-weight:700; }
+
+  /* Requirements screen */
+  .req{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin:6px 0 18px;
+  }
+  .req__card{
+    background:#FFFCF5;
+    border:2px solid #FFE9BE;
+    border-radius:var(--r-md);
+    padding:14px 16px;
+  }
+  .req__label{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:.06em;
+    color:var(--sage-deep);
+    background:#E4F4EC;
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:99px;
+    margin-bottom:8px;
+  }
+  .req__body{ font-size:14.5px; line-height:1.8; color:var(--ink); }
+  .req__body ul{ margin:6px 0 0; padding-left:18px; }
+  .req__body li{ margin-bottom:3px; }
+  .req__big{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:22px;
+    color:var(--navy);
+  }
+  .req__note{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-align:center;
+    margin:2px 0 18px;
+  }
+
+  .req__intro{ font-size:13.5px; color:var(--ink-soft); margin:0 0 10px; }
+
+  .types{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  .type{
+    border-radius:var(--r-md);
+    padding:14px 12px;
+    text-align:center;
+    position:relative;
+    border:2.5px solid transparent;
+  }
+  .type__tag{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:11px;
+    letter-spacing:.05em;
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:99px;
+    margin-bottom:8px;
+    color:#fff;
+  }
+  .type__icon{ font-size:26px; margin-bottom:4px; }
+  .type__name{ font-weight:900; font-size:15px; color:var(--navy); margin-bottom:4px; }
+  .type__desc{ font-size:12.5px; line-height:1.6; color:var(--ink-soft); }
+
+  .type--draw{ background:#FFF0EA; border-color:var(--coral); }
+  .type--draw .type__tag{ background:var(--coral); }
+
+  .type--layout{ background:#EAF4FF; border-color:#4E86C9; }
+  .type--layout .type__tag{ background:#4E86C9; }
+
+  @media (max-width:380px){
+    .types{ grid-template-columns:1fr; }
+  }
+
+  /* Closing screen */
+  .closing-text{ text-align:left; }
+  .closing-text p{ text-align:left; }
+
+  .home-btn{ margin-top:16px; }
+
+  @media (max-width:380px){
+    .phone{ padding:18px 16px 22px; }
+    .btn{ font-size:14px; padding:14px 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="sky" aria-hidden="true">
+    <div class="cloud cloud--a"></div>
+    <div class="cloud cloud--b"></div>
+    <div class="cloud cloud--c"></div>
+  </div>
+
+  <main class="phone" id="phone">
+
+    <div class="progress" id="progress" role="img" aria-label="進度 1 / 4">
+      <span class="dot is-current" data-step="1"></span>
+      <span class="dot" data-step="2"></span>
+      <span class="dot" data-step="3"></span>
+      <span class="dot" data-step="4"></span>
+    </div>
+
+    <div class="brandbar">
+      <span class="brandbar__pill">佛教慈濟慈善事業基金會</span>
+      <span class="brandbar__x">×</span>
+      <span class="brandbar__pill brandbar__pill--alt">TCnews 慈善新聞網</span>
+    </div>
+
+    <!-- Step 1 — Home -->
+    <section class="screen is-active" data-step="1" aria-label="首頁">
+      <span class="eyebrow">2026 美編設計・創意發想</span>
+      <h1>嗨，準備好了嗎？☀️</h1>
+      <p>這是一份溫暖的小考題——用畫筆與排版，為父親節傳遞一份心意。點下方「Start」看看題目怎麼說。</p>
+
+      <div class="alert">
+        <div class="alert__icon">!</div>
+        <div>
+          <div class="alert__title">作品完成期限</div>
+          <div class="alert__main">依照人資通知內容</div>
+          <div class="alert__sub">逾期視同放棄，不另外通知</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn--outline" href="https://drive.google.com/drive/folders/15jIx48OrRziJ2nQ7A5Zvdsf9L6IgxU8E" target="_blank" rel="noopener">☁️ 前往雲端素材庫</a>
+        <a class="btn btn--primary" href="https://drive.google.com/drive/folders/182vTiQFh7Vi6whrom0JO6h5MCtLBNy2F" target="_blank" rel="noopener">完成！前往繳交作品</a>
+      </div>
+
+      <div class="divider">準備好了嗎</div>
+      <button class="btn btn--start" onclick="showStep(2)">Start・開始說明 →</button>
+    </section>
+
+    <!-- Step 2 — Brief -->
+    <section class="screen" data-step="2" aria-label="題目說明">
+      <span class="eyebrow">題目說明</span>
+
+      <div class="notif">
+        <div class="notif__top">
+          <span class="notif__dot"></span>
+          <span class="notif__label">LINE 社群宣傳圖卡預覽</span>
+        </div>
+        <div class="notif__text">父親節</div>
+      </div>
+
+      <p class="quote">「父親節 × 慈濟 × 溫馨關懷」</p>
+      <p>為主題，創作 LINE 社群宣傳圖卡！我們想在父親節這一天發給社會大眾祝福，會依據<span class="hl">年齡</span>、<span class="hl">會員身份別</span>等受眾之分，傳送給他們「對應」的祝福圖卡。</p>
+
+      <div class="nextrow">
+        <button class="btn btn--next" onclick="showStep(3)" aria-label="下一步：設計需求">→</button>
+      </div>
+    </section>
+
+    <!-- Step 3 — Requirements -->
+    <section class="screen" data-step="3" aria-label="設計需求">
+      <span class="eyebrow">設計需求</span>
+      <h2>規格在這，準備動筆</h2>
+
+      <div class="req">
+        <div class="req__card">
+          <span class="req__label">設計需求</span>
+          <p class="req__intro">設計 <strong>2 款圖卡（A／B 款）</strong>，兩款風格需明顯不同：</p>
+          <div class="types">
+            <div class="type type--draw">
+              <span class="type__tag">A 款</span>
+              <div class="type__icon">🎨</div>
+              <div class="type__name">電繪</div>
+              <div class="type__desc">以繪畫（電繪）形式呈現，自由筆觸、插畫感</div>
+            </div>
+            <div class="type type--layout">
+              <span class="type__tag">B 款</span>
+              <div class="type__icon">📐</div>
+              <div class="type__name">排版設計</div>
+              <div class="type__desc">以設計排版形式呈現，著重構圖、字體與留白</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="req__card">
+          <span class="req__label">尺寸與規格</span>
+          <div class="req__big">1040 × 1040 px</div>
+        </div>
+
+        <div class="req__card">
+          <span class="req__label">必要資訊</span>
+          <div class="req__body">
+            <ul>
+              <li>主標題</li>
+              <li>副標或一句暖心文案</li>
+              <li>慈濟 Logo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="req__note">雲端裡有相關素材，可以自行選擇搭配運用與否</p>
+
+      <div class="actions">
+        <a class="btn btn--outline" href="https://drive.google.com/drive/folders/15jIx48OrRziJ2nQ7A5Zvdsf9L6IgxU8E" target="_blank" rel="noopener">☁️ 前往雲端素材庫</a>
+        <a class="btn btn--primary" href="https://drive.google.com/drive/folders/182vTiQFh7Vi6whrom0JO6h5MCtLBNy2F" target="_blank" rel="noopener">完成！前往繳交作品</a>
+      </div>
+
+      <div class="nextrow">
+        <button class="btn btn--next" onclick="showStep(4)" aria-label="下一步：收件確認">→</button>
+      </div>
+    </section>
+
+    <!-- Step 4 — Closing -->
+    <section class="screen" data-step="4" aria-label="結語">
+      <span class="eyebrow">收件確認</span>
+      <h2 style="text-align:center;">謝謝你的用心</h2>
+      <div class="closing-text">
+        <p>收到您的作品後，我們會進行評估，若符合需求將主動與您聯繫安排<span class="hl">實體面試</span>！</p>
+        <p class="muted">如未收到回覆，代表此次未能錄取，非常感謝您撥冗參與，期待未來有機會合作！</p>
+      </div>
+      <button class="btn btn--ghost home-btn" onclick="showStep(1)">回首頁</button>
+    </section>
+
+  </main>
+
+  <script>
+    const steps = [1,2,3,4];
+
+    function showStep(target){
+      const current = document.querySelector('.screen.is-active');
+      const next = document.querySelector('.screen[data-step="'+target+'"]');
+      if(!next || current === next) return;
+      current.classList.remove('is-active');
+      next.classList.add('is-active');
+
+      document.querySelectorAll('.progress .dot').forEach(dot=>{
+        const s = Number(dot.dataset.step);
+        dot.classList.toggle('is-current', s === target);
+        dot.classList.toggle('is-done', s < target);
+      });
+      document.getElementById('progress').setAttribute('aria-label', '進度 ' + target + ' / 4');
+
+      document.getElementById('phone').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  </script>
+
+</body>
+</html>
